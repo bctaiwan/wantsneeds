@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Wants & Needs Writing Adventure!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #FF6B9D;
+  --yellow: #FFD93D;
+  --teal: #4ECDC4;
+  --orange: #FF9500;
+  --purple: #B388FF;
+  --green: #6BCB77;
+  --blue: #4D96FF;
+  --red: #FF6B6B;
+  --cream: #FFFBF0;
+  --dark: #2D2D2D;
+  --want-color: #FF6B9D;
+  --need-color: #4ECDC4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #FFFBF0;
+  color: var(--dark);
+  min-height: 100vh;
+}
+
+/* ===== CONFETTI STARS BG ===== */
+.page-bg {
+  background: #FFFBF0;
+  background-image:
+    radial-gradient(circle at 10% 20%, #FFD93D22 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, #FF6B9D22 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, #4ECDC422 0%, transparent 60%);
+  padding: 20px 16px 40px;
+}
+
+.sheet {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ===== HEADER ===== */
+.header-wrap {
+  background: var(--dark);
+  border-radius: 24px;
+  padding: 24px 28px 20px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.header-wrap::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 180px; height: 180px;
+  background: var(--yellow);
+  border-radius: 50%;
+  opacity: 0.15;
+}
+.header-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -20px;
+  width: 150px; height: 150px;
+  background: var(--pink);
+  border-radius: 50%;
+  opacity: 0.12;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.unit-badge {
+  background: var(--yellow);
+  color: #2D2D2D;
+  font-family: 'Baloo 2', cursive;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+.header-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 30px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+}
+.header-title span.highlight {
+  color: var(--yellow);
+}
+.header-sub {
+  font-size: 14px;
+  color: #ccc;
+  margin-top: 4px;
+}
+.name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.name-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.name-field label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.name-field input {
+  background: rgba(255,255,255,0.12);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+  transition: all .2s;
+}
+.name-field input:focus {
+  background: rgba(255,255,255,0.2);
+  border-color: var(--yellow);
+}
+.name-field input::placeholder { color: rgba(255,255,255,0.35); }
+
+/* ===== PROGRESS STARS ===== */
+.progress-bar-wrap {
+  background: #fff;
+  border-radius: 20px;
+  padding: 12px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 2px solid #eee;
+  box-shadow: 0 2px 0 #eee;
+}
+.progress-label {
+  font-family: 'Baloo 2', cursive;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--dark);
+  white-space: nowrap;
+}
+.stars-row {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+}
+.star-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: #eee;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  transition: all .3s;
+  cursor: default;
+}
+.star-dot.earned {
+  background: var(--yellow);
+  animation: pop .4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.4); }
+  80%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+.points-display {
+  font-family: 'Baloo 2', cursive;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--orange);
+  min-width: 60px;
+  text-align: right;
+}
+
+/* ===== SECTION CARDS ===== */
+.section-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  border: 2.5px solid #eee;
+  box-shadow: 0 4px 0 #e8e8e8;
+  transition: transform .2s;
+  position: relative;
+  overflow: hidden;
+}
+.section-card:hover { transform: translateY(-2px); }
+
+.section-card.pink-card  { border-color: #FFB3CC; box-shadow: 0 4px 0 #FFB3CC; }
+.section-card.teal-card  { border-color: #A8EDEA; box-shadow: 0 4px 0 #A8EDEA; }
+.section-card.yellow-card{ border-color: #FFE08A; box-shadow: 0 4px 0 #FFE08A; }
+.section-card.orange-card{ border-color: #FFCB8A; box-shadow: 0 4px 0 #FFCB8A; }
+.section-card.purple-card{ border-color: #D9C2FF; box-shadow: 0 4px 0 #D9C2FF; }
+.section-card.green-card { border-color: #B2EAB8; box-shadow: 0 4px 0 #B2EAB8; }
+.section-card.blue-card  { border-color: #B3D4FF; box-shadow: 0 4px 0 #B3D4FF; }
+
+.section-num {
+  position: absolute;
+  top: 18px; right: 20px;
+  font-family: 'Baloo 2', cursive;
+  font-size: 48px;
+  font-weight: 900;
+  opacity: 0.07;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.section-icon {
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.icon-pink   { background: #FFE4EE; }
+.icon-teal   { background: #D0F5F3; }
+.icon-yellow { background: #FFF5CC; }
+.icon-orange { background: #FFE8CC; }
+.icon-purple { background: #EEE4FF; }
+.icon-green  { background: #D8F5DC; }
+.icon-blue   { background: #D6E8FF; }
+
+.section-title-wrap {}
+.section-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.2;
+}
+.section-tip {
+  font-size: 12px;
+  color: #999;
+  margin-top: 2px;
+}
+.pts-badge {
+  margin-left: auto;
+  font-family: 'Baloo 2', cursive;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pts-pink   { background: #FFE4EE; color: #D4537E; }
+.pts-teal   { background: #D0F5F3; color: #0F6E56; }
+.pts-yellow { background: #FFF5CC; color: #8B6914; }
+.pts-orange { background: #FFE8CC; color: #994400; }
+.pts-purple { background: #EEE4FF; color: #5B21B6; }
+.pts-green  { background: #D8F5DC; color: #166534; }
+.pts-blue   { background: #D6E8FF; color: #1E3A8A; }
+
+/* ===== WRITING LINES ===== */
+.write-line {
+  border: none;
+  border-bottom: 2.5px dashed #ddd;
+  width: 100%;
+  padding: 6px 4px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dark);
+  background: transparent;
+  outline: none;
+  margin-bottom: 10px;
+  display: block;
+  transition: border-color .2s;
+}
+.write-line:focus { border-bottom-color: var(--pink); }
+.write-line.teal-line:focus { border-bottom-color: var(--teal); }
+.write-line.yellow-line:focus { border-bottom-color: var(--orange); }
+.write-line.orange-line:focus { border-bottom-color: var(--orange); }
+.write-line.purple-line:focus { border-bottom-color: var(--purple); }
+.write-line.green-line:focus { border-bottom-color: var(--green); }
+.write-line.blue-line:focus { border-bottom-color: var(--blue); }
+
+.write-area {
+  width: 100%;
+  border: 2.5px dashed #ddd;
+  border-radius: 14px;
+  padding: 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dark);
+  background: #FFFBF0;
+  outline: none;
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.8;
+  transition: border-color .2s;
+}
+.write-area:focus { border-color: var(--pink); border-style: solid; }
+
+/* ===== STARTER CHIPS ===== */
+.starter-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #999;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.starter-chip {
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all .15s;
+  user-select: none;
+}
+.chip-pink   { background: #FFE4EE; color: #C2185B; border-color: #FFB3CC; }
+.chip-teal   { background: #D0F5F3; color: #0F6E56; border-color: #A8EDEA; }
+.chip-yellow { background: #FFF5CC; color: #92650A; border-color: #FFE08A; }
+.chip-orange { background: #FFE8CC; color: #994400; border-color: #FFCB8A; }
+.chip-purple { background: #EEE4FF; color: #5B21B6; border-color: #D9C2FF; }
+.chip-green  { background: #D8F5DC; color: #166534; border-color: #B2EAB8; }
+.chip-blue   { background: #D6E8FF; color: #1E3A8A; border-color: #B3D4FF; }
+.starter-chip:hover { transform: scale(1.05); filter: brightness(0.96); }
+.starter-chip:active { transform: scale(0.97); }
+
+/* ===== EMOJI CHOICE ===== */
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.emoji-card {
+  background: #f8f8f8;
+  border: 2.5px solid #eee;
+  border-radius: 14px;
+  padding: 10px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+}
+.emoji-card:hover { border-color: #ccc; transform: scale(1.04); }
+.emoji-card.selected-want { border-color: var(--pink); background: #FFE4EE; }
+.emoji-card.selected-need { border-color: var(--teal); background: #D0F5F3; }
+.emoji-card .e-icon { font-size: 28px; margin-bottom: 4px; }
+.emoji-card .e-word { font-size: 12px; font-weight: 700; color: var(--dark); }
+
+/* ===== WANT vs NEED split ===== */
+.wn-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.wn-box {
+  border-radius: 16px;
+  padding: 14px;
+}
+.want-box { background: #FFE4EE; border: 2px solid #FFB3CC; }
+.need-box { background: #D0F5F3; border: 2px solid #A8EDEA; }
+.wn-box-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 16px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+.want-box .wn-box-title { color: #C2185B; }
+.need-box .wn-box-title { color: #0F6E56; }
+.wn-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.wn-item .wn-emoji { font-size: 20px; flex-shrink: 0; }
+.wn-item input {
+  flex: 1;
+  border: none;
+  border-bottom: 2px dashed #ccc;
+  background: transparent;
+  padding: 4px 2px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+  outline: none;
+}
+.wn-item input:focus { border-bottom-color: var(--pink); }
+.need-box .wn-item input:focus { border-bottom-color: var(--teal); }
+
+/* ===== PEER SHARE SECTION ===== */
+.peer-box {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 18px;
+  padding: 18px 20px;
+  color: #fff;
+  margin-top: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.peer-box::before {
+  content: '';
+  position: absolute;
+  top: -20px; right: -20px;
+  width: 120px; height: 120px;
+  background: var(--yellow);
+  border-radius: 50%;
+  opacity: 0.08;
+}
+.peer-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--yellow);
+  margin-bottom: 8px;
+}
+.peer-instruction {
+  font-size: 13px;
+  color: #ccc;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+.peer-qs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.peer-q {
+  background: rgba(255,255,255,0.07);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  border-left: 3px solid var(--yellow);
+}
+
+/* ===== REFLECT BOX ===== */
+.reflect-wrap {
+  background: var(--dark);
+  border-radius: 20px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  color: #fff;
+}
+.reflect-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--yellow);
+  margin-bottom: 6px;
+}
+.reflect-sub {
+  font-size: 14px;
+  color: #bbb;
+  margin-bottom: 16px;
+}
+.mood-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.mood-btn {
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mood-btn:hover { background: rgba(255,255,255,0.18); }
+.mood-btn.selected { background: var(--yellow); color: var(--dark); border-color: var(--yellow); }
+.mood-emoji { font-size: 20px; }
+.reflect-write {
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 12px 16px;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+  resize: none;
+  min-height: 70px;
+  line-height: 1.7;
+}
+.reflect-write:focus { border-color: var(--yellow); }
+.reflect-write::placeholder { color: rgba(255,255,255,0.3); }
+
+/* ===== CHECK BUTTON ===== */
+.check-btn {
+  font-family: 'Baloo 2', cursive;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 10px 22px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: all .15s;
+  margin-top: 10px;
+}
+.check-btn:active { transform: scale(0.96); }
+.btn-pink   { background: var(--pink); color: #fff; box-shadow: 0 3px 0 #c2185b; }
+.btn-teal   { background: var(--teal); color: #fff; box-shadow: 0 3px 0 #0F6E56; }
+.btn-yellow { background: var(--yellow); color: var(--dark); box-shadow: 0 3px 0 #b8960c; }
+.btn-orange { background: var(--orange); color: #fff; box-shadow: 0 3px 0 #994400; }
+.btn-purple { background: var(--purple); color: #fff; box-shadow: 0 3px 0 #5B21B6; }
+.btn-green  { background: var(--green); color: #fff; box-shadow: 0 3px 0 #166534; }
+.btn-blue   { background: var(--blue); color: #fff; box-shadow: 0 3px 0 #1E3A8A; }
+.btn-dark   { background: var(--dark); color: #fff; box-shadow: 0 3px 0 #000; }
+.check-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.check-btn:active { transform: translateY(1px); box-shadow: none !important; }
+
+.feedback-msg {
+  margin-top: 10px;
+  font-family: 'Baloo 2', cursive;
+  font-size: 15px;
+  font-weight: 800;
+  min-height: 24px;
+  transition: all .3s;
+}
+.fb-good { color: #0F6E56; }
+.fb-try  { color: #994400; }
+
+/* ===== WORD BANK ===== */
+.wordbank {
+  background: #FFFBF0;
+  border: 2.5px dashed #FFD93D;
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+.wordbank-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #92650A;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.wordbank-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.wb-word {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 5px 13px;
+  background: var(--yellow);
+  color: var(--dark);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.wb-word:hover { filter: brightness(0.94); transform: scale(1.04); }
+.wb-word.used { opacity: 0.4; cursor: default; text-decoration: line-through; }
+
+/* ===== SENTENCE BUILDER ===== */
+.sentence-frame {
+  background: #f8f9ff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border-left: 4px solid var(--purple);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 2.2;
+}
+.blank-input {
+  border: none;
+  border-bottom: 2.5px solid var(--purple);
+  background: transparent;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--purple);
+  outline: none;
+  width: 120px;
+  text-align: center;
+}
+.blank-input:focus { border-bottom-color: var(--pink); }
+.blank-input.correct { border-bottom-color: var(--green); color: var(--green); }
+.blank-input.wrong   { border-bottom-color: var(--red); color: var(--red); }
+
+/* ===== PEER INTERVIEW ===== */
+.interview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.interview-card {
+  background: #f8f8f8;
+  border-radius: 14px;
+  padding: 14px;
+  border: 2px solid #eee;
+}
+.interview-card .ic-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.interview-card .ic-q {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+/* ===== CERTIFICATE ===== */
+.cert-wrap {
+  background: #fff;
+  border-radius: 20px;
+  border: 3px solid var(--yellow);
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.cert-wrap::before {
+  content: '⭐ ⭐ ⭐';
+  position: absolute;
+  top: 10px; right: 16px;
+  font-size: 20px;
+  opacity: 0.3;
+}
+.cert-wrap::after {
+  content: '⭐ ⭐ ⭐';
+  position: absolute;
+  bottom: 10px; left: 16px;
+  font-size: 20px;
+  opacity: 0.3;
+}
+.cert-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+.cert-name-display {
+  font-family: 'Baloo 2', cursive;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--orange);
+  margin: 10px 0;
+  min-height: 40px;
+}
+.cert-text {
+  font-size: 14px;
+  color: #666;
+  max-width: 400px;
+  margin: 0 auto 14px;
+  line-height: 1.6;
+}
+.cert-score {
+  font-family: 'Baloo 2', cursive;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--yellow);
+}
+.cert-score-label {
+  font-size: 13px;
+  color: #999;
+  margin-bottom: 14px;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 14px;
+}
+.divider-line { flex: 1; height: 1.5px; background: #eee; }
+.divider-dot { font-size: 16px; }
+
+/* ===== INSTRUCTION BUBBLE ===== */
+.instruction {
+  background: #f0f4ff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #3730a3;
+  font-weight: 600;
+  margin-bottom: 14px;
+  border-left: 4px solid var(--blue);
+  line-height: 1.5;
+}
+
+/* ===== PRINT styles ===== */
+@media print {
+  body { background: white; }
+  .page-bg { padding: 0; }
+  .section-card { page-break-inside: avoid; box-shadow: none !important; border-color: #ccc !important; }
+  .check-btn, .cert-wrap .check-btn { display: none; }
+  .header-wrap { background: #2D2D2D !important; -webkit-print-color-adjust: exact; }
+}
+
+@media (max-width: 600px) {
+  .wn-split, .interview-grid { grid-template-columns: 1fr; }
+  .name-row { grid-template-columns: 1fr 1fr; }
+  .header-title { font-size: 22px; }
+  .emoji-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="page-bg">
+<div class="sheet">
+
+<!-- ===== HEADER ===== -->
+<div class="header-wrap">
+  <div class="header-top">
+    <span class="unit-badge">Unit 12</span>
+    <div>
+      <div class="header-title">My <span class="highlight">Wants</span> &amp; <span class="highlight">Needs</span> Writing Adventure!</div>
+      <div class="header-sub">Social Studies · Economics · Writing Workshop</div>
+    </div>
+  </div>
+  <div class="name-row">
+    <div class="name-field"><label>My Name</label><input id="myName" type="text" placeholder="Write your name..." oninput="updateCert()"></div>
+    <div class="name-field"><label>My Partner's Name</label><input id="partnerName" type="text" placeholder="Partner's name..."></div>
+    <div class="name-field"><label>Date</label><input type="text" placeholder="Today's date..."></div>
+  </div>
+</div>
+
+<!-- ===== PROGRESS ===== -->
+<div class="progress-bar-wrap">
+  <div class="progress-label">My Stars</div>
+  <div class="stars-row" id="starsRow">
+    <div class="star-dot" id="s0">⭐</div>
+    <div class="star-dot" id="s1">⭐</div>
+    <div class="star-dot" id="s2">⭐</div>
+    <div class="star-dot" id="s3">⭐</div>
+    <div class="star-dot" id="s4">⭐</div>
+    <div class="star-dot" id="s5">⭐</div>
+    <div class="star-dot" id="s6">⭐</div>
+  </div>
+  <div class="points-display" id="totalPts">0 pts</div>
+</div>
+
+<!-- ===== ACTIVITY 1: THINK FIRST ===== -->
+<div class="section-card pink-card">
+  <div class="section-num">1</div>
+  <div class="section-header">
+    <div class="section-icon icon-pink">💭</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Warm-Up: Think About YOUR Life!</div>
+      <div class="section-tip">Click a picture to pick it — then write!</div>
+    </div>
+    <div class="pts-badge pts-pink">+10 pts</div>
+  </div>
+
+  <div class="instruction">Look at the pictures below. Click the ones that are YOUR wants, and click differently for your needs!</div>
+
+  <div style="display:flex;gap:10px;margin-bottom:10px;font-size:13px;font-weight:700;">
+    <span style="background:#FFE4EE;color:#C2185B;padding:4px 12px;border-radius:20px;border:2px solid #FFB3CC;">💛 = WANT (tap once)</span>
+    <span style="background:#D0F5F3;color:#0F6E56;padding:4px 12px;border-radius:20px;border:2px solid #A8EDEA;">💚 = NEED (tap twice)</span>
+    <span style="background:#eee;color:#666;padding:4px 12px;border-radius:20px;">tap again = unselect</span>
+  </div>
+
+  <div class="emoji-grid" id="emojiGrid">
+    <div class="emoji-card" data-word="kitten" onclick="toggleEmoji(this)"><div class="e-icon">🐱</div><div class="e-word">kitten</div></div>
+    <div class="emoji-card" data-word="bicycle" onclick="toggleEmoji(this)"><div class="e-icon">🚲</div><div class="e-word">bicycle</div></div>
+    <div class="emoji-card" data-word="games" onclick="toggleEmoji(this)"><div class="e-icon">🎮</div><div class="e-word">games</div></div>
+    <div class="emoji-card" data-word="food" onclick="toggleEmoji(this)"><div class="e-icon">🍎</div><div class="e-word">food</div></div>
+    <div class="emoji-card" data-word="water" onclick="toggleEmoji(this)"><div class="e-icon">💧</div><div class="e-word">water</div></div>
+    <div class="emoji-card" data-word="clothes" onclick="toggleEmoji(this)"><div class="e-icon">👕</div><div class="e-word">clothes</div></div>
+    <div class="emoji-card" data-word="home" onclick="toggleEmoji(this)"><div class="e-icon">🏠</div><div class="e-word">home</div></div>
+    <div class="emoji-card" data-word="stickers" onclick="toggleEmoji(this)"><div class="e-icon">⭐</div><div class="e-word">stickers</div></div>
+    <div class="emoji-card" data-word="new shoes" onclick="toggleEmoji(this)"><div class="e-icon">👟</div><div class="e-word">new shoes</div></div>
+  </div>
+
+  <button class="check-btn btn-pink" onclick="checkActivity1()">Check My Answer! ✓</button>
+  <div class="feedback-msg" id="fb1"></div>
+</div>
+
+<!-- ===== ACTIVITY 2: SENTENCE STARTERS ===== -->
+<div class="section-card teal-card">
+  <div class="section-num">2</div>
+  <div class="section-header">
+    <div class="section-icon icon-teal">✍️</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Finish These Sentences About YOU!</div>
+      <div class="section-tip">Tap a starter chip to copy it into a line, then finish the sentence!</div>
+    </div>
+    <div class="pts-badge pts-teal">+20 pts</div>
+  </div>
+
+  <div class="instruction">These are real sentences about YOUR life. Use the starter chips to help you begin!</div>
+
+  <div class="starters">
+    <span class="starter-chip chip-teal" onclick="appendToNext(this, 'I want ')">I want...</span>
+    <span class="starter-chip chip-teal" onclick="appendToNext(this, 'I need ')">I need...</span>
+    <span class="starter-chip chip-teal" onclick="appendToNext(this, 'I want ___ because ')">I want ___ because...</span>
+    <span class="starter-chip chip-teal" onclick="appendToNext(this, 'I need ___ because ')">I need ___ because...</span>
+    <span class="starter-chip chip-teal" onclick="appendToNext(this, 'My family needs ')">My family needs...</span>
+    <span class="starter-chip chip-teal" onclick="appendToNext(this, 'At school, I need ')">At school, I need...</span>
+  </div>
+
+  <div class="wn-split">
+    <div class="wn-box want-box">
+      <div class="wn-box-title">💛 Things I WANT</div>
+      <div class="wn-item"><div class="wn-emoji">1.</div><input class="teal-line" id="w1" type="text" placeholder="I want..."></div>
+      <div class="wn-item"><div class="wn-emoji">2.</div><input class="teal-line" id="w2" type="text" placeholder="I also want..."></div>
+      <div class="wn-item"><div class="wn-emoji">3.</div><input class="teal-line" id="w3" type="text" placeholder="I want ___ because..."></div>
+    </div>
+    <div class="wn-box need-box">
+      <div class="wn-box-title">💚 Things I NEED</div>
+      <div class="wn-item"><div class="wn-emoji">1.</div><input id="n1" type="text" placeholder="I need..."></div>
+      <div class="wn-item"><div class="wn-emoji">2.</div><input id="n2" type="text" placeholder="I need ___ to..."></div>
+      <div class="wn-item"><div class="wn-emoji">3.</div><input id="n3" type="text" placeholder="My family needs..."></div>
+    </div>
+  </div>
+
+  <button class="check-btn btn-teal" onclick="checkActivity2()">I'm Done! ✓</button>
+  <div class="feedback-msg" id="fb2"></div>
+</div>
+
+<!-- ===== ACTIVITY 3: MY STORY PARAGRAPH ===== -->
+<div class="section-card yellow-card">
+  <div class="section-num">3</div>
+  <div class="section-header">
+    <div class="section-icon icon-yellow">📖</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Write Your AWESOME Story Paragraph!</div>
+      <div class="section-tip">Use 4–6 sentences. Use the word bank to help!</div>
+    </div>
+    <div class="pts-badge pts-yellow">+30 pts</div>
+  </div>
+
+  <div class="instruction">Write a short paragraph about YOUR wants and needs. Think about your life at home, at school, and with your friends!</div>
+
+  <div class="wordbank">
+    <div class="wordbank-title">Word Bank — tap a word to add it!</div>
+    <div class="wordbank-words">
+      <span class="wb-word" onclick="addWordToStory(this, 'want')">want</span>
+      <span class="wb-word" onclick="addWordToStory(this, 'need')">need</span>
+      <span class="wb-word" onclick="addWordToStory(this, 'because')">because</span>
+      <span class="wb-word" onclick="addWordToStory(this, 'money')">money</span>
+      <span class="wb-word" onclick="addWordToStory(this, 'job')">job</span>
+      <span class="wb-word" onclick="addWordToStory(this, 'help')">help</span>
+      <span class="wb-word" onclick="addWordToStory(this, 'doctor')">doctor</span>
+      <span class="wb-word" onclick="addWordToStory(this, 'teacher')">teacher</span>
+      <span class="wb-word" onclick="addWordToStory(this, 'water')">water</span>
+      <span class="wb-word" onclick="addWordToStory(this, 'food')">food</span>
+      <span class="wb-word" onclick="addWordToStory(this, 'clothes')">clothes</span>
+      <span class="wb-word" onclick="addWordToStory(this, 'home')">home</span>
+      <span class="wb-word" onclick="addWordToStory(this, 'service job')">service job</span>
+      <span class="wb-word" onclick="addWordToStory(this, 'important')">important</span>
+    </div>
+  </div>
+
+  <div class="starters" style="margin-bottom:12px;">
+    <span class="starter-chip chip-yellow" onclick="insertIntoStory(this,'My name is ___ and I want ')">My name is... I want</span>
+    <span class="starter-chip chip-yellow" onclick="insertIntoStory(this,'I also need ')">I also need</span>
+    <span class="starter-chip chip-yellow" onclick="insertIntoStory(this,'My family needs ')">My family needs</span>
+    <span class="starter-chip chip-yellow" onclick="insertIntoStory(this,'People who help us are ')">People who help us</span>
+    <span class="starter-chip chip-yellow" onclick="insertIntoStory(this,'I think wants and needs are different because ')">Wants ≠ Needs because</span>
+  </div>
+
+  <textarea class="write-area" id="myStory" placeholder="Start writing your paragraph here... Remember: at least 4 sentences! Try to use words from the word bank." oninput="checkWordCount()"></textarea>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+    <div style="font-size:12px;color:#999;" id="wordCount">Words: 0 (aim for 40+)</div>
+    <button class="check-btn btn-yellow" onclick="checkActivity3()">Amazing! I Finished! 🌟</button>
+  </div>
+  <div class="feedback-msg" id="fb3"></div>
+</div>
+
+<!-- ===== ACTIVITY 4: GRAMMAR PRACTICE ===== -->
+<div class="section-card purple-card">
+  <div class="section-num">4</div>
+  <div class="section-header">
+    <div class="section-icon icon-purple">🧩</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Grammar Challenge: Does / Do / Want / Have</div>
+      <div class="section-tip">Fill in the missing words!</div>
+    </div>
+    <div class="pts-badge pts-purple">+20 pts</div>
+  </div>
+
+  <div class="instruction">Complete each sentence with the correct word. Think about what you learned in the book!</div>
+
+  <div style="margin-bottom:14px;">
+    <div class="sentence-frame">
+      1. _____ Maria have a kitten? &nbsp;
+      <input class="blank-input" id="g1" placeholder="Does/Do" onkeydown="if(event.key==='Enter')checkGram()">&nbsp; Maria have a kitten?
+      → No, she <input class="blank-input" id="g1b" placeholder="doesn't/don't" style="width:100px" onkeydown="if(event.key==='Enter')checkGram()">.
+    </div>
+    <div class="sentence-frame">
+      2. What <input class="blank-input" id="g2" placeholder="does/do"> Akif want?
+      → He <input class="blank-input" id="g2b" placeholder="want/wants" style="width:90px"> a bicycle.
+    </div>
+    <div class="sentence-frame">
+      3. <input class="blank-input" id="g3" placeholder="Does/Do"> he drive our school bus?
+      → Yes, he <input class="blank-input" id="g3b" placeholder="does/do" style="width:80px">. He drives us.
+    </div>
+    <div class="sentence-frame">
+      4. What does she <input class="blank-input" id="g4" placeholder="want/wants"> today?
+      → She <input class="blank-input" id="g4b" placeholder="want/wants" style="width:90px"> stickers from the teacher!
+    </div>
+  </div>
+
+  <button class="check-btn btn-purple" onclick="checkActivity4()">Check My Grammar! ✓</button>
+  <div class="feedback-msg" id="fb4"></div>
+</div>
+
+<!-- ===== ACTIVITY 5: PEER INTERVIEW ===== -->
+<div class="section-card orange-card">
+  <div class="section-num">5</div>
+  <div class="section-header">
+    <div class="section-icon icon-orange">🤝</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Interview Your Partner!</div>
+      <div class="section-tip">Ask your partner the questions. Write their answers!</div>
+    </div>
+    <div class="pts-badge pts-orange">+20 pts</div>
+  </div>
+
+  <div class="instruction">Work with a partner! Ask them the questions below and write what they say. Then they ask you!</div>
+
+  <div class="interview-grid">
+    <div class="interview-card">
+      <div class="ic-label">Question 1</div>
+      <div class="ic-q">What does your partner WANT most right now?</div>
+      <div style="font-size:12px;color:#999;margin-bottom:6px;">Say: "What do you want most right now?"</div>
+      <input class="write-line orange-line" type="text" placeholder="My partner wants...">
+      <div style="font-size:12px;color:#999;margin-bottom:6px;margin-top:4px;">Ask: "Why do you want it?"</div>
+      <input class="write-line orange-line" type="text" placeholder="They want it because...">
+    </div>
+    <div class="interview-card">
+      <div class="ic-label">Question 2</div>
+      <div class="ic-q">What does your partner NEED every day?</div>
+      <div style="font-size:12px;color:#999;margin-bottom:6px;">Say: "What do you need every day?"</div>
+      <input class="write-line orange-line" type="text" placeholder="My partner needs...">
+      <div style="font-size:12px;color:#999;margin-bottom:6px;margin-top:4px;">Ask: "Why do you need it?"</div>
+      <input class="write-line orange-line" type="text" placeholder="They need it because...">
+    </div>
+    <div class="interview-card">
+      <div class="ic-label">Question 3</div>
+      <div class="ic-q">Who helps your partner? (doctor, teacher, family?)</div>
+      <div style="font-size:12px;color:#999;margin-bottom:6px;">Say: "Who helps you the most?"</div>
+      <input class="write-line orange-line" type="text" placeholder="My partner is helped by...">
+      <div style="font-size:12px;color:#999;margin-bottom:6px;margin-top:4px;">Ask: "What do they do for you?"</div>
+      <input class="write-line orange-line" type="text" placeholder="They help by...">
+    </div>
+    <div class="interview-card">
+      <div class="ic-label">Question 4</div>
+      <div class="ic-q">What is DIFFERENT between you and your partner?</div>
+      <div style="font-size:12px;color:#999;margin-bottom:6px;">Compare your answers!</div>
+      <input class="write-line orange-line" type="text" placeholder="We both need...">
+      <input class="write-line orange-line" type="text" placeholder="But we want different things because...">
+    </div>
+  </div>
+
+  <div class="peer-box">
+    <div class="peer-title">Share With The Class! 🌟</div>
+    <div class="peer-instruction">When it's your turn to share, use these sentence starters to tell the class something interesting about your partner!</div>
+    <div class="peer-qs">
+      <div class="peer-q">My partner's name is ___. They want ___ because ___.</div>
+      <div class="peer-q">We both need ___. But we want different things!</div>
+      <div class="peer-q">I think this is interesting because ___.</div>
+    </div>
+  </div>
+
+  <button class="check-btn btn-orange" onclick="checkActivity5()">We Did It Together! ✓</button>
+  <div class="feedback-msg" id="fb5"></div>
+</div>
+
+<!-- ===== ACTIVITY 6: CRITICAL THINKING ===== -->
+<div class="section-card green-card">
+  <div class="section-num">6</div>
+  <div class="section-header">
+    <div class="section-icon icon-green">🧠</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Big Brain Challenge — Think Deeper!</div>
+      <div class="section-tip">These are harder questions. Think carefully!</div>
+    </div>
+    <div class="pts-badge pts-green">+20 pts</div>
+  </div>
+
+  <div class="instruction">These questions don't have ONE right answer. Write what YOU think and explain why. Your ideas matter!</div>
+
+  <div style="margin-bottom:16px;">
+    <div style="background:#D8F5DC;border-radius:12px;padding:14px 16px;margin-bottom:12px;border-left:4px solid var(--green);">
+      <div style="font-size:12px;font-weight:700;color:#166534;margin-bottom:6px;">THINK QUESTION 1</div>
+      <div style="font-size:15px;font-weight:700;color:var(--dark);margin-bottom:10px;">Maria wants a kitten. Akif wants a bicycle. YOU probably want something too! <br>But why do different people want different things?</div>
+      <textarea class="write-area" id="ct1" placeholder="I think people want different things because... For example, I want ___ because..." style="border-color:#B2EAB8;"></textarea>
+    </div>
+
+    <div style="background:#D8F5DC;border-radius:12px;padding:14px 16px;margin-bottom:12px;border-left:4px solid var(--green);">
+      <div style="font-size:12px;font-weight:700;color:#166534;margin-bottom:6px;">THINK QUESTION 2</div>
+      <div style="font-size:15px;font-weight:700;color:var(--dark);margin-bottom:10px;">Imagine your school has no teachers. What would happen? <br>Why are teachers a NEED and not just a want?</div>
+      <textarea class="write-area" id="ct2" placeholder="If there were no teachers, ... I think teachers are a need because..." style="border-color:#B2EAB8;"></textarea>
+    </div>
+
+    <div style="background:#D8F5DC;border-radius:12px;padding:14px 16px;border-left:4px solid var(--green);">
+      <div style="font-size:12px;font-weight:700;color:#166534;margin-bottom:6px;">THINK QUESTION 3 — YOUR CHOICE!</div>
+      <div style="font-size:15px;font-weight:700;color:var(--dark);margin-bottom:10px;">If you could only choose ONE thing to have tomorrow — food, a bicycle, water, or a new game — what would you choose and why?</div>
+      <textarea class="write-area" id="ct3" placeholder="I would choose ___ because... Without it, I would..." style="border-color:#B2EAB8;"></textarea>
+    </div>
+  </div>
+
+  <button class="check-btn btn-green" onclick="checkActivity6()">Big Brain Done! 🧠✓</button>
+  <div class="feedback-msg" id="fb6"></div>
+</div>
+
+<!-- ===== ACTIVITY 7: SERVICE JOB HERO ===== -->
+<div class="section-card blue-card">
+  <div class="section-num">7</div>
+  <div class="section-header">
+    <div class="section-icon icon-blue">🦸</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Write About a Community HERO!</div>
+      <div class="section-tip">Pick a service job. Write 4–5 sentences about them!</div>
+    </div>
+    <div class="pts-badge pts-blue">+30 pts</div>
+  </div>
+
+  <div class="instruction">People with service jobs help us every day. Choose one and write about why they are important in YOUR community!</div>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+    <button class="check-btn btn-blue" style="font-size:13px;padding:7px 14px;box-shadow:none;" onclick="selectJob(this,'doctor','👩‍⚕️')">👩‍⚕️ Doctor</button>
+    <button class="check-btn btn-blue" style="font-size:13px;padding:7px 14px;box-shadow:none;background:#666;" onclick="selectJob(this,'police officer','👮')">👮 Police Officer</button>
+    <button class="check-btn btn-blue" style="font-size:13px;padding:7px 14px;box-shadow:none;background:#B388FF;" onclick="selectJob(this,'teacher','👩‍🏫')">👩‍🏫 Teacher</button>
+    <button class="check-btn btn-blue" style="font-size:13px;padding:7px 14px;box-shadow:none;background:#FF9500;" onclick="selectJob(this,'farmer','🌾')">🌾 Farmer</button>
+    <button class="check-btn btn-blue" style="font-size:13px;padding:7px 14px;box-shadow:none;background:#6BCB77;" onclick="selectJob(this,'truck driver','🚛')">🚛 Truck Driver</button>
+  </div>
+
+  <div id="jobWriteArea" style="display:none;">
+    <div id="jobPrompt" style="background:#D6E8FF;border-radius:12px;padding:14px 16px;margin-bottom:12px;border-left:4px solid var(--blue);font-size:14px;font-weight:700;color:#1E3A8A;line-height:1.7;"></div>
+    <div class="starters" style="margin-bottom:12px;">
+      <span class="starter-chip chip-blue" onclick="insertJobStarter('A ___ has a service job. ')">A ___ has a service job.</span>
+      <span class="starter-chip chip-blue" onclick="insertJobStarter('They help people by ')">They help by...</span>
+      <span class="starter-chip chip-blue" onclick="insertJobStarter('We need them because ')">We need them because...</span>
+      <span class="starter-chip chip-blue" onclick="insertJobStarter('In my community, ')">In my community...</span>
+      <span class="starter-chip chip-blue" onclick="insertJobStarter('I am grateful because ')">I am grateful because...</span>
+    </div>
+    <textarea class="write-area" id="jobStory" placeholder="Write your paragraph here..." style="border-color:#B3D4FF;" oninput="checkJobCount()"></textarea>
+    <div style="font-size:12px;color:#999;margin-top:4px;" id="jobWordCount">Words: 0 (aim for 40+)</div>
+  </div>
+  <div id="jobPromptDefault" style="background:#f0f7ff;border-radius:12px;padding:20px;text-align:center;color:#666;font-size:14px;">
+    👆 Tap a job button above to start writing!
+  </div>
+
+  <button class="check-btn btn-blue" onclick="checkActivity7()" style="margin-top:10px;">My Hero Paragraph is Done! 🦸✓</button>
+  <div class="feedback-msg" id="fb7"></div>
+</div>
+
+<!-- ===== REFLECTION ===== -->
+<div class="reflect-wrap">
+  <div class="reflect-title">How Do You Feel About Writing Today?</div>
+  <div class="reflect-sub">Tap one of the faces to show how you feel!</div>
+  <div class="mood-row">
+    <button class="mood-btn" onclick="selectMood(this)"><span class="mood-emoji">😎</span> Super Confident!</button>
+    <button class="mood-btn" onclick="selectMood(this)"><span class="mood-emoji">😊</span> Pretty Good!</button>
+    <button class="mood-btn" onclick="selectMood(this)"><span class="mood-emoji">🙂</span> Getting There</button>
+    <button class="mood-btn" onclick="selectMood(this)"><span class="mood-emoji">🤔</span> I Need More Help</button>
+  </div>
+  <div style="font-size:13px;color:#aaa;margin-bottom:8px;">What was the best thing you wrote today?</div>
+  <textarea class="reflect-write" placeholder="The best thing I wrote today was..."></textarea>
+</div>
+
+<!-- ===== CERTIFICATE ===== -->
+<div class="cert-wrap" id="certWrap">
+  <div style="font-size:40px;margin-bottom:8px;">🏆</div>
+  <div class="cert-title">Writing Champion Certificate</div>
+  <div class="cert-name-display" id="certName">Your Name Here</div>
+  <div class="cert-text">has shown amazing writing skills about Wants and Needs, and proved they are a SUPER writer!</div>
+  <div class="cert-score" id="certScore">0</div>
+  <div class="cert-score-label">Total Points Earned</div>
+  <button class="check-btn btn-dark" onclick="window.print()">Print My Certificate! 🖨️</button>
+</div>
+
+</div><!-- /sheet -->
+</div><!-- /page-bg -->
+
+<script>
+let points = 0;
+let starsEarned = 0;
+const starPoints = [10, 30, 60, 100, 140, 180, 210];
+
+const grammarAnswers = {
+  g1: 'does', g1b: "doesn't",
+  g2: 'does', g2b: 'wants',
+  g3: 'does', g3b: 'does',
+  g4: 'want', g4b: 'wants'
+};
+
+function addPoints(pts) {
+  points += pts;
+  document.getElementById('totalPts').textContent = points + ' pts';
+  document.getElementById('certScore').textContent = points;
+  for(let i = 0; i < starPoints.length; i++) {
+    if(points >= starPoints[i]) {
+      const star = document.getElementById('s'+i);
+      if(star && !star.classList.contains('earned')) {
+        star.classList.add('earned');
+        starsEarned++;
+      }
+    }
+  }
+}
+
+function updateCert() {
+  const name = document.getElementById('myName').value || 'Your Name Here';
+  document.getElementById('certName').textContent = name;
+}
+
+function toggleEmoji(el) {
+  const states = ['', 'selected-want', 'selected-need'];
+  let idx = 0;
+  if(el.classList.contains('selected-want')) idx = 1;
+  else if(el.classList.contains('selected-need')) idx = 2;
+  el.classList.remove('selected-want','selected-need');
+  const next = (idx + 1) % 3;
+  if(next === 1) el.classList.add('selected-want');
+  else if(next === 2) el.classList.add('selected-need');
+}
+
+function checkActivity1() {
+  const needs = ['food','water','clothes','home'];
+  const wants = ['kitten','bicycle','games','stickers','new shoes'];
+  const needEls = document.querySelectorAll('.emoji-card.selected-need');
+  const wantEls = document.querySelectorAll('.emoji-card.selected-want');
+  const fb = document.getElementById('fb1');
+  let correct = 0;
+  needEls.forEach(el => { if(needs.includes(el.dataset.word)) correct++; });
+  wantEls.forEach(el => { if(wants.includes(el.dataset.word)) correct++; });
+  if(wantEls.length === 0 && needEls.length === 0) {
+    fb.innerHTML = '<span class="fb-try">Tap the pictures first! 💛 = want, 💚 = need</span>'; return;
+  }
+  if(correct >= 5) {
+    fb.innerHTML = '<span class="fb-good">🌟 Amazing! You know your wants and needs really well!</span>';
+    addPoints(10);
+  } else {
+    fb.innerHTML = '<span class="fb-try">Good try! Remember: NEEDS are things we MUST have to live. Try again!</span>';
+  }
+}
+
+let nextTarget = null;
+function appendToNext(chip, text) {
+  const inputs = ['w1','w2','w3','n1','n2','n3'];
+  for(const id of inputs) {
+    const el = document.getElementById(id);
+    if(el && el.value.trim() === '') { el.value = text; el.focus(); break; }
+  }
+}
+
+function checkActivity2() {
+  const fb = document.getElementById('fb2');
+  const filled = ['w1','w2','w3','n1','n2','n3'].filter(id => {
+    const v = document.getElementById(id);
+    return v && v.value.trim().length > 3;
+  });
+  if(filled.length >= 5) {
+    fb.innerHTML = '<span class="fb-good">🎉 Brilliant! You wrote about YOUR real wants and needs! +20 points!</span>';
+    addPoints(20);
+  } else if(filled.length >= 3) {
+    fb.innerHTML = '<span class="fb-try">Good start! Try to fill in all 6 lines for full points!</span>';
+    addPoints(10);
+  } else {
+    fb.innerHTML = '<span class="fb-try">Keep going! Write in more lines — you can do it!</span>';
+  }
+}
+
+function countWords(str) {
+  return str.trim().split(/\s+/).filter(w => w.length > 0).length;
+}
+
+function checkWordCount() {
+  const words = countWords(document.getElementById('myStory').value);
+  const el = document.getElementById('wordCount');
+  if(words >= 40) el.style.color = '#0F6E56';
+  else el.style.color = '#999';
+  el.textContent = 'Words: ' + words + (words >= 40 ? ' ✅ Great!' : ' (aim for 40+)');
+}
+
+function addWordToStory(el, word) {
+  const ta = document.getElementById('myStory');
+  const val = ta.value;
+  ta.value = val + (val.length > 0 && !val.endsWith(' ') ? ' ' : '') + word + ' ';
+  el.classList.add('used');
+  ta.focus();
+  checkWordCount();
+}
+
+function insertIntoStory(chip, text) {
+  const ta = document.getElementById('myStory');
+  const val = ta.value;
+  ta.value = val + (val.length > 0 && !val.endsWith('\n') ? '\n' : '') + text;
+  ta.focus(); checkWordCount();
+}
+
+function checkActivity3() {
+  const fb = document.getElementById('fb3');
+  const words = countWords(document.getElementById('myStory').value);
+  if(words >= 40) {
+    fb.innerHTML = '<span class="fb-good">🌟 WOW! You wrote an amazing paragraph! +30 points! You\'re a SUPERSTAR writer!</span>';
+    addPoints(30);
+  } else if(words >= 20) {
+    fb.innerHTML = '<span class="fb-try">Good paragraph! Try to add a few more sentences to get full points. You\'re doing great!</span>';
+    addPoints(15);
+  } else {
+    fb.innerHTML = '<span class="fb-try">Keep writing! You need at least 4 sentences. I believe in you! 💪</span>';
+  }
+}
+
+function checkActivity4() {
+  const fb = document.getElementById('fb4');
+  const answers = {g1:'does', g1b:"doesn't", g2:'does', g2b:'wants', g3:'does', g3b:'does', g4:'want', g4b:'wants'};
+  let correct = 0;
+  Object.entries(answers).forEach(([id, ans]) => {
+    const inp = document.getElementById(id);
+    if(!inp) return;
+    const val = inp.value.trim().toLowerCase();
+    if(val === ans) { inp.classList.add('correct'); inp.classList.remove('wrong'); correct++; }
+    else { inp.classList.add('wrong'); inp.classList.remove('correct'); }
+  });
+  if(correct === 8) {
+    fb.innerHTML = '<span class="fb-good">🎉 Perfect! All grammar correct! +20 points! You\'re a grammar champion!</span>';
+    addPoints(20);
+  } else if(correct >= 5) {
+    fb.innerHTML = `<span class="fb-try">Good job! ${correct}/8 correct. The red ones need fixing — try again!</span>`;
+    addPoints(10);
+  } else {
+    fb.innerHTML = `<span class="fb-try">${correct}/8 correct. Look at the green box for hints and try again!</span>`;
+  }
+}
+
+function checkActivity5() {
+  const fb = document.getElementById('fb5');
+  const inputs = document.querySelectorAll('#panel5 input, .interview-card input');
+  const filled = Array.from(document.querySelectorAll('.interview-card input')).filter(i => i.value.trim().length > 3);
+  if(filled.length >= 6) {
+    fb.innerHTML = '<span class="fb-good">🤝 Amazing teamwork! You interviewed your partner really well! +20 points!</span>';
+    addPoints(20);
+  } else if(filled.length >= 3) {
+    fb.innerHTML = '<span class="fb-try">Great start! Try to fill in all the interview boxes for full points!</span>';
+    addPoints(10);
+  } else {
+    fb.innerHTML = '<span class="fb-try">Work with your partner to fill in the interview answers!</span>';
+  }
+}
+
+function checkActivity6() {
+  const fb = document.getElementById('fb6');
+  const c1 = countWords(document.getElementById('ct1').value);
+  const c2 = countWords(document.getElementById('ct2').value);
+  const c3 = countWords(document.getElementById('ct3').value);
+  const total = c1 + c2 + c3;
+  if(total >= 60) {
+    fb.innerHTML = '<span class="fb-good">🧠 WOW! You thought so deeply! Amazing critical thinking! +20 points!</span>';
+    addPoints(20);
+  } else if(total >= 30) {
+    fb.innerHTML = '<span class="fb-try">Great thinking! Try to write more for each question — your ideas are great!</span>';
+    addPoints(10);
+  } else {
+    fb.innerHTML = '<span class="fb-try">Keep going! Write at least 2–3 sentences for each question!</span>';
+  }
+}
+
+let selectedJob = '';
+function selectJob(btn, job, emoji) {
+  selectedJob = job;
+  document.getElementById('jobWriteArea').style.display = 'block';
+  document.getElementById('jobPromptDefault').style.display = 'none';
+  const prompts = {
+    'doctor': `You chose the ${emoji} DOCTOR! <br>Doctors have a service job. They help keep us healthy.<br>Write about a doctor you know or have visited. How do they help you? Why do we need them?`,
+    'police officer': `You chose the ${emoji} POLICE OFFICER! <br>Police officers have a service job. They help keep us safe.<br>Write about a police officer. What do they do? How do they help your community?`,
+    'teacher': `You chose the ${emoji} TEACHER! <br>Teachers have a service job. They help us learn.<br>Write about YOUR teacher. What do they do for you? Why are they so important?`,
+    'farmer': `You chose the ${emoji} FARMER! <br>Farmers grow food for us. Without farmers, we would have no food!<br>Write about what a farmer does. Why do we need them? What would happen without farmers?`,
+    'truck driver': `You chose the ${emoji} TRUCK DRIVER! <br>Truck drivers take food from farms to our stores.<br>Write about a truck driver's important job. What do they do? Why do we need them?`
+  };
+  document.getElementById('jobPrompt').innerHTML = prompts[job] || 'Write about this service job!';
+}
+
+function insertJobStarter(text) {
+  const ta = document.getElementById('jobStory');
+  const val = ta.value;
+  ta.value = val + (val.length > 0 && !val.endsWith('\n') ? '\n' : '') + text;
+  ta.focus(); checkJobCount();
+}
+
+function checkJobCount() {
+  const words = countWords(document.getElementById('jobStory').value);
+  const el = document.getElementById('jobWordCount');
+  el.textContent = 'Words: ' + words + (words >= 40 ? ' ✅ Excellent!' : ' (aim for 40+)');
+  el.style.color = words >= 40 ? '#0F6E56' : '#999';
+}
+
+function checkActivity7() {
+  const fb = document.getElementById('fb7');
+  if(!selectedJob) { fb.innerHTML = '<span class="fb-try">Pick a job first by tapping one of the buttons!</span>'; return; }
+  const words = countWords(document.getElementById('jobStory').value);
+  if(words >= 40) {
+    fb.innerHTML = '<span class="fb-good">🦸 INCREDIBLE! Your community hero paragraph is amazing! +30 points!</span>';
+    addPoints(30);
+  } else if(words >= 20) {
+    fb.innerHTML = '<span class="fb-try">Good paragraph! Add 2–3 more sentences to get full points. You\'re almost there!</span>';
+    addPoints(15);
+  } else {
+    fb.innerHTML = '<span class="fb-try">Keep writing! A great paragraph needs at least 4–5 sentences!</span>';
+  }
+}
+
+function selectMood(btn) {
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+window.onload = function() { updateCert(); };
+</script>
+</body>
+</html>
